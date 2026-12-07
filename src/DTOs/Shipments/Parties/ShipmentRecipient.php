@@ -32,7 +32,7 @@ final readonly class ShipmentRecipient
      */
     public function toArray(): array
     {
-        return PayloadFilter::removeNulls([
+        return PayloadFilter::removeNullsAndEmptyArrays([
             'clientId' => $this->clientId,
             'phone1' => $this->phone1?->toArray(),
             'phone2' => $this->phone2?->toArray(),

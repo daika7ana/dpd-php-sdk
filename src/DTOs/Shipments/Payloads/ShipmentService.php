@@ -25,7 +25,7 @@ final readonly class ShipmentService
      */
     public function toArray(): array
     {
-        return PayloadFilter::removeNulls([
+        return PayloadFilter::removeNullsAndEmptyArrays([
             'pickupDate' => $this->pickupDate?->format('Y-m-d'),
             'autoAdjustPickupDate' => $this->autoAdjustPickupDate,
             'serviceId' => $this->serviceId,
